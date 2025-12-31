@@ -5,7 +5,7 @@ class QdrantVectorDatabaseService {
   host;
   client;
 
-  constructor(port, host) {
+  constructor(host,port) {
     this.port = port;
     this.host = host;
     this.client = new QdrantClient({ port: this.port, host: this.host });

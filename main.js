@@ -1,5 +1,7 @@
 const express = require("express");
 const multer = require("multer");
+require('dotenv').config()
+require('./helpers/configs/index')
 require("./services/document.service");
 const { uploadDocument } = require("./controller/document.controller");
 const { answerQuestion } = require("./controller/question.controller");

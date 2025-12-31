@@ -1,4 +1,4 @@
-const fileEvent = require("../event/fileEvent");
+const fileEvent = require("../helpers/event/fileEvent");
 
 /**
  *  this function for upload the document and store them in db
