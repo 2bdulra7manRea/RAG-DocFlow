@@ -5,9 +5,8 @@ const ROLES = {
 };
 
 const FILE_SIZE = 300;
-const COLLECTIONS_VECTORS={
-  DOCUMENTS:"document_users"
-}
+const COLLECTIONS_VECTORS = {
+  DOCUMENTS: "document_users",
+};
 
-module.exports = { ROLES, FILE_SIZE , COLLECTIONS_VECTORS };
-
+module.exports = { ROLES, FILE_SIZE, COLLECTIONS_VECTORS };
