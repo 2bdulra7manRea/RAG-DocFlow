@@ -2,13 +2,13 @@
   "dependencies": {
     "express": "^5.2.1",
     "multer": "^2.0.2",
-    "openai": "^6.15.0"
+    "openai": "^6.15.0",
+    "pdf-parse": "^2.4.5"
   },
   "name": "backend",
   "version": "1.0.0",
   "description": "this system receive documents from the users and store them in db in the document entity. and track the process as history entity this history entity will track the processing of the document either is embedded or not from the LLM",
   "main": "main.js",
-  "devDependencies": {},
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node main.js"

@@ -8,13 +8,7 @@
 // path	The full path to the uploaded file	DiskStorage
 // buffer
 
-const { FILE_SIZE } = require("../enum");
-
 function uploadFileMiddleware(file) {
-  if (typeof file.size === "number" && file.size > FILE_SIZE) {
-    return { status: false, error: "file size is too large" };
-  }
-
   if (file.mimetype !== "application/pdf") {
     return { status: false, error: "the file type is not application/pdf" };
   }
