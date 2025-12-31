@@ -1,5 +1,6 @@
 const { OpenAI } = require("openai");
-const { ROLES } = require("../enum");
+const { ROLES } = require("../helpers/constents");
+
 
 class OpenAiProvider {
   generationModel;
@@ -36,8 +37,8 @@ class OpenAiProvider {
   }
 
   async generateText(
-    prompt,
-    chatHistory,
+    question,
+    context,
     role = ROLES.USER,
     maxOutputTokens,
     temperature
@@ -49,11 +50,12 @@ class OpenAiProvider {
       throw new Error("generation Modal is undefined");
     }
 
-    chatHistory.push(this.contructPrompt(role, prompt));
+    const promot = this.promptBuilder(question, context);
+    // chatHistorpromoty.push(this.contructPrompt(role, prompt));
 
     const response = await this.client.responses.create({
       model: this.generationModel,
-      input: chatHistory,
+      input: promot,
       temperature: temperature ? temperature : this.defaultTemperature,
       max_output_tokens: maxOutputTokens
         ? maxOutputTokens
@@ -94,6 +96,28 @@ class OpenAiProvider {
 
   contructPrompt(role, prompt) {
     return { role, prompt: this.processText(prompt) };
+  }
+
+  promptBuilder(question, context) {
+    if (!question || !context) {
+      throw new Error("question and context must be defined in prompt builder");
+    }
+    const promot = `
+    You are a helpful assistant.
+Use ONLY the information in the context below to answer the question.
+If the answer is not in the context, say "I don't know".
+
+Context:
+--------
+${context}
+--------
+
+Question:
+${question}
+    
+    `;
+
+    return promot;
   }
 }
 

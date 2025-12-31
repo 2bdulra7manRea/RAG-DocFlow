@@ -1,19 +1,42 @@
 const fs = require("fs");
-const logApplication = require("../log/log.sevice");
 const fileEvent = require("../event/fileEvent");
 const { PDFParse } = require("pdf-parse");
+const { COLLECTIONS_VECTORS } = require("../helpers/constents");
+const logApplication = require("../helpers/log/log.sevice");
+const {
+  openAiProvider,
+  qdrantVectorDatabaseService,
+} = require("../helpers/configs");
 
+/**
+ *
+ *  process and store the chunks
+ */
+async function processChunks(chunks) {
+  const vectors = await openAiProvider.embedText(chunks);
+  const mappedVectorsWithPayload = chunks.map((chunk, i) => {
+    return { id: i, vector: vectors[i], payload: { text: chunk } };
+  });
+
+  await qdrantVectorDatabaseService.insert(
+    COLLECTIONS_VECTORS.DOCUMENTS,
+    mappedVectorsWithPayload
+  );
+}
+
+// chunk based on fixed size;
 async function processPdfPage(textPage) {
-  // const newLinesArr = textPage.split("/\r?\n/"); 
-  // for (let index = 0; index < newLinesArr.length; index++) {
-  //   console.log(index, " :", newLinesArr[index]);
-  // }
+  const TEXT_SIZE = textPage.length;
+  const FIXED_SIZE = 300;
+  const chunks = [];
 
-  const words = textPage.split(" ");
-
-  for (let index = 0; index < words.length; index++) {
-    console.log(index, " :", words[index]);
+  let counter = 0;
+  while (counter < TEXT_SIZE) {
+    const fixedSizeText = textPage.slice(counter, counter + FIXED_SIZE);
+    chunks.push(fixedSizeText);
+    counter += FIXED_SIZE;
   }
+  await processChunks(chunks);
 }
 
 function processDocument(folder, filename) {
