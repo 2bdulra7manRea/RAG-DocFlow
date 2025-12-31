@@ -1,5 +1,5 @@
 const fs = require("fs");
-const fileEvent = require("../event/fileEvent");
+const fileEvent = require("../helpers/event/fileEvent");
 const { PDFParse } = require("pdf-parse");
 const { COLLECTIONS_VECTORS } = require("../helpers/constents");
 const logApplication = require("../helpers/log/log.sevice");
