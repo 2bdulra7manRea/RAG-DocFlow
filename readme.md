@@ -1,6 +1,6 @@
 # AI-RAG Backend — Retrieval-Augmented Generation (RAG)
 
-A compact, production-minded RAG backend that combines Large Language Models (LLMs) with a vector database (e.g., Qdrant) to provide grounded, evidence-backed answers to user queries.
+A compact, production-minded RAG backend that combines Large Language Models (LLMs) with a Qdrant vector database to provide grounded, evidence-backed answers to user queries.
 
 This README explains the high-level architecture, data flow, retrieval and prompting patterns, practical limitations, and extension points for engineers new to LLM systems.
 
@@ -155,17 +155,3 @@ npm start
 - Use document ingestion flow (see `services/document.service.js`) to chunk & index documents into Qdrant.
 
 ---
-
-## ❓ Troubleshooting tips
-
-- LLM ignores instructions: make instructions more explicit in the system prompt and enforce reply format with examples.
-- Retrieval returns irrelevant content: tweak chunk size/overlap, increase top-K, or add reranking/filters.
-- High latency: measure each stage and add caching, batching, or use a lower-latency model.
-
----
-
-## 🙋‍♂️ Next steps & checklist
-
-- Add tests for retrieval recall and hallucination detection.
-- Add monitoring dashboards for latency, errors, and token usage.
-- Add an offline evaluation set to measure end-to-end precision/recall and hallucination rate.

@@ -69,7 +69,7 @@ fileEvent.on("file-uploaded", (message) => {
 
   if (message && message.filename) {
     logApplication.info("processing uploaded file", message.filename);
-    processDocument("upload", message.filename);
+    processDocument("helpers/upload", message.filename);
   } else {
     logApplication.warn(
       "file-uploaded event missing filename property",
