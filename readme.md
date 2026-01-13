@@ -1,6 +1,6 @@
 # AI-RAG Backend — Retrieval-Augmented Generation (RAG)
 
-A compact, production-minded RAG backend that combines Large Language Models (LLMs) with a Qdrant vector database to provide grounded, evidence-backed answers to user queries.
+A compact RAG backend that combines Large Language Models (LLMs) with a Qdrant vector database to provide grounded, evidence-backed answers to user queries.
 
 This README explains the high-level architecture, data flow, retrieval and prompting patterns, practical limitations, and extension points for engineers new to LLM systems.
 
@@ -155,3 +155,92 @@ npm start
 - Use document ingestion flow (see `services/document.service.js`) to chunk & index documents into Qdrant.
 
 ---
+
+## Testing Guide
+
+
+### Test Structure
+
+```
+tests/
+├── unit/                 # Unit tests for individual functions/classes
+│   ├── document.controller.test.js
+│   ├── question.controller.test.js
+│   ├── qdrant.service.test.js
+│   └── document.service.test.js
+├── api/                  # API integration tests
+│   └── integration.test.js
+├── mocks/               # Mock factories and utilities
+│   └── mockFactories.js
+└── setup.js             # Jest setup configuration
+```
+
+
+### Run all tests
+```bash
+npm test
+```
+
+### Run tests in watch mode (re-run on file changes)
+```bash
+npm run test:watch
+```
+
+### Run only unit tests
+```bash
+npm run test:unit
+```
+
+### Run only API tests
+```bash
+npm run test:api
+```
+
+### Run with coverage report
+```bash
+npm test -- --coverage
+```
+
+## Test Coverage
+
+The test suite covers:
+
+### Controllers
+- **DocumentController**: File upload handling, event emission
+- **QuestionController**: Question answering, error handling
+
+### Services
+- **QdrantVectorDatabaseService**: Vector database operations (create, insert, search)
+- **DocumentService**: PDF processing, chunking, embedding
+
+### API Endpoints
+- `POST /new/document` - Document upload
+- `POST /question` - Question answering
+
+## Test Examples
+
+### Unit Test Example
+```javascript
+test('should emit file-uploaded event with correct data', () => {
+  uploadDocument(req, res);
+  
+  expect(fileEvent.emit).toHaveBeenCalledWith('file-uploaded', {
+    filename: 'test-document.pdf',
+    // ... other properties
+  });
+});
+```
+
+### API Test Example
+```javascript
+test('should upload document successfully', async () => {
+  const response = await request(app)
+    .post('/new/document')
+    .attach('document', Buffer.from('test content'), 'test.pdf');
+
+  expect(response.status).toBe(200);
+  expect(response.body).toHaveProperty('message', 'uploaded file');
+});
+```
+
+
