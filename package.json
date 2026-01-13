@@ -8,7 +8,7 @@
     "openai": "^6.15.0",
     "pdf-parse": "^2.4.5"
   },
-  "name": "backend",
+  "name": "rag-docflow",
   "version": "1.0.0",
   "description": "this system receive documents from the users and store them in db in the document entity. and track the process as history entity this history entity will track the processing of the document either is embedded or not from the LLM",
   "main": "main.js",
